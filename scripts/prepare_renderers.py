@@ -9,22 +9,23 @@ import tempfile
 import urllib.request
 from zipfile import ZipFile
 
-# Product: (version, SHA-256 of its official macos-universal CLI ZIP, GitHub repository).
-# The ZIP is still the upstream universal archive; after the checksum, only the arm64 slice is kept.
+# Product: (version, SHA-256 of its official macOS CLI ZIP, GitHub repository[, platform]).
+# The platform names the ZIP: macos-universal unless given. From the universal archive, after the
+# checksum, only the arm64 slice is kept; SolidCraft ships an arm64-only ZIP since 0.58.0.
 # Always the latest release, pre-releases included, nightly builds excluded (Rules.md).
 RENDERERS = {
-    "figcraft": ("0.18.1", "87efbca334e0925fce328ede159faef2df781b2a167d573888044127bfd4b0de", "storytold/figcraft"),
-    "designcraft": ("0.20.1", "a178783b31e1af48f7af2b516568ec85537a484dfbcc5057b0f03cadee90c0ab", "storytold/designcraft"),
-    "vectorcraft": ("0.24.1", "7f0c8261e5c831d9681e48272f9ba73bf8702dbf6ceb84f98177c7c007faddf2", "storytold/vectorcraft"),
-    "texturecraft": ("0.6.1", "80a65494a740d100797d54a55c43ff32ee40ee19678eebae8200f52cbba33bdc", "storytold/texturecraft"),
-    "solidcraft": ("0.47.0", "6b0a3419e313f45faf7cb4b644c9af6652bb66929e7bec67ccb105e81b2f4758", "tangency-labs/solidcraft"),
-    "filmcraft": ("0.20.1", "1651d9defb54f853cbd69016428bb9f72a7bf26d56e4755b8e2a79535fd0ac82", "storytold/filmcraft"),
-    "materialcraft": ("0.4.1", "bcf0e87191dfca39ba14c8110823b21ed5bc5078ad7ae8e4cff380d83fec6edc", "storytold/materialcraft"),
-    "effectcraft": ("0.24.1", "2781eda194372ad47f4c0c7df8b1d38501a3e90bb499282f57e9598a85958673", "storytold/effectcraft"),
+    "figcraft": ("0.20.0", "18afa7cce8e246f7c4e243cb190f4238d6cf29cb74e49a9e9dde4afad6e589bd", "storytold/figcraft"),
+    "designcraft": ("0.22.0", "f960151bfabac87b6aa413a7ebe92722127db3c9ce2d02b2b6353627ef0e5680", "storytold/designcraft"),
+    "vectorcraft": ("0.25.3", "b5ade5891b24b27aed8a4f854d8a06fe95c24c2031d334a6e579f82bd0fc3631", "storytold/vectorcraft"),
+    "texturecraft": ("0.7.3", "cd4c28da16e2b053eba2c0f7366bda4f060d00bf0d6fd7f5ace961f8339b7e42", "storytold/texturecraft"),
+    "solidcraft": ("0.61.0", "87d700fcfe114ce76baea54491924a8eacd724251a8ad98221ec5cfe8d3963e8", "tangency-labs/solidcraft", "macos-aarch64"),
+    "filmcraft": ("0.21.1", "97580c16a9ec5f45ca2748fd5d59d689317f947a4776b17a7e236401db877b75", "storytold/filmcraft"),
+    "materialcraft": ("0.5.0", "8eb943f46ea2b32de7a54a8579f54fce3b4257cb09fc3c99fb34d786a9b75d0c", "storytold/materialcraft"),
+    "effectcraft": ("0.26.0", "07bab56824ada3801cefee396beb901b275196fcbe9da80dc967744dc1703a90", "storytold/effectcraft"),
 }
 # Sparkle 2, the updater of the app: version, SHA-256 of its release archive, repository. Also at its
 # latest release, pre-releases included.
-SPARKLE = ("2.11.0-beta.1", "896daf5116e4edb12d00cc6f87ce1ca90fff1e106c1cbb07988bcdbf3ce38c4c", "sparkle-project/Sparkle")
+SPARKLE = ("2.11.0-beta.2", "e3a3ba5ef2fce05757284b3fe16233e9c55959ea1dd6c3609837545211d8202b", "sparkle-project/Sparkle")
 
 
 def checksum(path):
@@ -57,8 +58,8 @@ def thin_tree(root):
             thin_to_arm64(item)
 
 
-def prepare(output, archives, product, version, expected, repo):
-    folder = f"{product}-cli-{version}-macos-universal"
+def prepare(output, archives, product, version, expected, repo, platform="macos-universal"):
+    folder = f"{product}-cli-{version}-{platform}"
     filename = folder + ".zip"
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         scratch = Path(tmp)
@@ -150,6 +151,6 @@ if __name__ == "__main__":
     if options.output is None:
         parser.error("the output directory is required")
     options.output.mkdir(parents=True, exist_ok=True)
-    for name, (release, digest, repo) in RENDERERS.items():
-        prepare(options.output, options.archives, name, release, digest, repo)
+    for name, entry in RENDERERS.items():
+        prepare(options.output, options.archives, name, *entry)
     prepare_sparkle(options.output, options.archives, *SPARKLE)

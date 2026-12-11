@@ -79,7 +79,7 @@ macOS uses one Quick Look extension for each file type. If another app also prev
 
 ## Build from source
 
-Use a Mac with Xcode Command Line Tools and Python 3. The preparation script downloads the official CLI ZIP releases (upstream ships them as universal archives; only the arm64 slice is kept) and Sparkle listed in [THIRD_PARTY.md](THIRD_PARTY.md), each at its latest version, pre-releases included, checks their SHA-256 digests and preserves their notices.
+Use a Mac with Xcode Command Line Tools and Python 3. The preparation script downloads the official CLI ZIP releases (upstream ships them as universal archives, SolidCraft as an arm64-only one; only the arm64 slice is kept) and Sparkle listed in [THIRD_PARTY.md](THIRD_PARTY.md), each at its latest version, pre-releases included, checks their SHA-256 digests and preserves their notices.
 
 ```sh
 python3 scripts/prepare_renderers.py "$PWD/engines"

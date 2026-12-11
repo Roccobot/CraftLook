@@ -79,7 +79,7 @@ macOS usa una sola estensione Quick Look per ogni tipo di file. Se anche un'altr
 
 ## Build e controlli
 
-Serve un Mac Apple silicon con gli strumenti a riga di comando di Xcode e Python 3. Lo script di preparazione scarica le release ufficiali delle CLI (a monte arrivano come archivi universali; se ne tiene solo la parte arm64) e di Sparkle elencate in [THIRD_PARTY.md](THIRD_PARTY.md), ognuna all'ultima versione, pre-release comprese, ne controlla gli SHA-256 e ne conserva gli avvisi.
+Serve un Mac Apple silicon con gli strumenti a riga di comando di Xcode e Python 3. Lo script di preparazione scarica le release ufficiali delle CLI (a monte arrivano come archivi universali, quello di SolidCraft già solo arm64; se ne tiene solo la parte arm64) e di Sparkle elencate in [THIRD_PARTY.md](THIRD_PARTY.md), ognuna all'ultima versione, pre-release comprese, ne controlla gli SHA-256 e ne conserva gli avvisi.
 
 ```sh
 python3 scripts/prepare_renderers.py "$PWD/engines"

@@ -16,7 +16,7 @@
   in sandbox (`Sources/RenderService.swift`) che avvia i renderer su una copia temporanea del
   progetto. I renderer sono le CLI di FigCraft, DesignCraft, VectorCraft, TextureCraft,
   SolidCraft, FilmCraft, MaterialCraft ed EffectCraft, che `scripts/prepare_renderers.py` scarica
-  (archivi universali a monte, di cui si tiene solo la parte arm64) controllandone lo SHA-256;
+  (archivi universali a monte, di cui si tiene solo la parte arm64; quello di SolidCraft è solo arm64 dalla 0.58.0, e in `RENDERERS` lo dice il quarto campo, `macos-aarch64`) controllandone lo SHA-256;
   i file SVG li disegna la CLI di VectorCraft, e la timeline delle
   sessioni di SoundCraft la disegna l'app stessa (`Sources/Timeline.swift`), su una scheda sempre
   quadrata (scelta dell'utente del 2026-11-22).
