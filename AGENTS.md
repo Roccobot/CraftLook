@@ -1,12 +1,9 @@
 # AGENTS.md: le regole di `Roccobot/CraftLook`
 
 > **Cos'è questo file.** Quello che ogni agente legge all'avvio in questo repo: Codex lo legge
-> da sé, Claude Code lo importa da `CLAUDE.md`. Contiene due blocchi: il
-> **nucleo universale**, copiato da `rules/Core.md` di `Roccobot/tools` e da modificare solo là,
-> e il **nucleo del repo**, cioè le sue regole in una riga col rimando a `Rules.md`, che ne dà il
-> testo completo e il perché.
-> ⚠️ **`Rules.md` non si carica da sé, su nessuna piattaforma**: si legge per intero prima di
-> lavorare su una cosa di cui parla, e le righe qui sotto dicono in quale sezione.
+> da sé, Claude Code lo importa da `CLAUDE.md`. Il blocco fra `core:begin` e `core:end` è il
+> nucleo universale, copiato da `rules/Core.md` di `Roccobot/tools`; sotto c'è la parte di questo
+> repo.
 
 <!-- core:begin (generated from rules/Core.md: edit there, never here) -->
 
@@ -103,33 +100,16 @@ Un file più specifico vince **dove parla**, e il suo silenzio non è una deroga
 
 ## 🧭 Il nucleo di `CraftLook`
 
-- **Che cos'è**: CraftLook (`com.roccobot.craftlook`; fino alla 0.2.5 'ArtCraft Quick Look', `Rules.md`
-  § '🌿 Ramo e versione'), l'app per macOS 13 o successivi, su Apple silicon (M1 o successivi),
-  che mostra nel Finder miniature e anteprime statiche dei progetti della suite ArtCraft,
-  dei `.psd` e degli `.svg` (i formati sono nella tabella del `README.md`), con due estensioni Quick
-  Look e un servizio XPC in sandbox che avvia i renderer (`Rules.md` § '🧭 Che cos'è').
-- **Ramo principale `main`**; la sessione titolare è `CraftWorks` (registro nel brief), e le regole
-  trasversali vivono nell'hub `Roccobot/roccobot.github.io`.
-- **Versione SemVer, fonte unica `CFBundleShortVersionString` in `configure.py`**, con
-  `CFBundleVersion`, il numero di build, che sale a ogni versione pubblicata (`Rules.md` § '🌿 Ramo
-  e versione').
-- **Build e prove solo su macOS, con gli strumenti di Xcode**: `scripts/prepare_renderers.py`,
-  `build.sh`, `Tests/check.py`, `Tests/samples.py` con `Tests/HeadlessCheck.swift` e
-  `Tests/service_check.sh`, e `Tests/WindowSnapshot.swift` per la finestra (`Rules.md` § '🧰 Build
-  e prove').
-- **Una finestra sola, con la firma dell'utente in calce e il suo marchio, che non si modifica mai**
-  (`Resources/tian.svg`); testo sempre dentro i margini (`Rules.md` § '🪟 La finestra').
-- **Le dipendenze sono i renderer e Sparkle**, con versione e SHA-256 in `scripts/prepare_renderers.py`
-  e il registro in `docs/Dependencies.json`, che il flusso `dependencies.yml` controlla ogni lunedì;
-  ognuno all'ultima versione, anche pre-release o beta, senza le build notturne (`Rules.md` § '🔗 Le
-  dipendenze').
-- **Si aggiorna con Sparkle 2** dall'appcast allegato a ogni release; ⚠️⚠️ la chiave EdDSA privata
-  (account `craftlook` del Portachiavi di Rocco) non si legge, non si stampa e non entra mai nel
-  repo né in chat (`Rules.md` § '🔄 Aggiornamenti').
-- **I renderer sono nell'app una volta sola**, in `Contents/Helpers`; ogni estensione Quick Look ha
-  un servizio XPC sottile che li avvia e mette in coda le richieste (`Rules.md` § '🧭 Che cos'è').
-- **Il martin pescatore e il marchio di Roccobot non si toccano**: l'icona, le sue immagini e il marchio sono fuori dalla licenza MIT del
-  codice (`ARTWORK.md`), e si usano così come sono; i renderer tengono le licenze dei progetti
-  originali (`THIRD_PARTY.md`) (`Rules.md` § '⚖️ Licenze e illustrazione').
-- **Il README è in due lingue**, `README.md` in inglese e `README.it.md` in italiano: una modifica
-  vale per tutti e due (`Rules.md` § '📖 Il README in due lingue').
+- **Che cos'è**: l'app per macOS che mostra nel Finder miniature e anteprime dei progetti
+  ArtCraft; repo `Roccobot/CraftLook`, ramo principale `main`, versioni come release di GitHub.
+- **Prima di lavorare**: `memory_context` con `project` = `craftlook`, poi la nota
+  `regole-di-progetto/craftlook/rules.md` di One AI Memory; `Rules.md` di questo repo ne elenca i
+  titoli.
+- ⚠️ **La chiave EdDSA privata di Sparkle** (account `craftlook` del Portachiavi di Rocco) non si
+  legge, non si stampa, non entra mai nel repo né in chat e non si cambia (`Rules.md`
+  § '🔄 Aggiornamenti').
+- **Il martin pescatore e il marchio `Resources/tian.svg` si usano così come sono** (`Rules.md`
+  § '⚖️ Licenze e illustrazione').
+- **Build e prove solo su macOS**, con gli strumenti di Xcode (`Rules.md` § '🧰 Build e prove').
+- **Sonda di pubblicazione**: l'appcast di `releases/latest/download/appcast.xml` ha in testa la
+  versione nuova (`Rules.md` § '🌿 Ramo e versione').
